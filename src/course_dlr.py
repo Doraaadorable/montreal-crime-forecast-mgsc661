@@ -10,8 +10,9 @@ autocorrelated, so this keeps the PoC's regressors and changes only the error mo
   followed by an ARIMA on its residuals.
 - The trend and calendar regressors are known in advance, so the future values passed to
   the forecasts are exact. No other variables are added.
-- Errors are non-seasonal (seasonal=False): seasonality is already in the month dummies,
-  and a seasonal difference would turn them into zeros. If an origin selects d = 1, the
+- Errors are non-seasonal (seasonal=False), a controlled extension of the PoC regression:
+  the month dummies represent fixed seasonal effects, and no seasonal AR or MA error terms
+  are added (a seasonal difference would also remove the dummies). If an origin selects d = 1, the
   regressors are differenced with the series and the constant column that the differenced
   trend becomes is dropped, as in R; at the origins checked, d was 0.
 - Same frozen data, 77 origins, 1 to 6 month horizons and scoring as course_ols.py.
@@ -83,6 +84,18 @@ def rolling_backtest(data: pd.DataFrame) -> pd.DataFrame:
     return score(out)
 
 
+def ma_root_modulus(theta: list[float]) -> float:
+    """Smallest modulus of the roots of 1 + theta_1 z + ... + theta_q z^q (inf if no MA terms).
+
+    The MA part is invertible when every root lies outside the unit circle; a value close to
+    1 means the fit is at or near the invertibility boundary.
+    """
+    if not theta or not any(theta):
+        return float("inf")
+    roots = np.roots(np.r_[theta[::-1], 1.0])  # highest power first
+    return float(np.min(np.abs(roots)))
+
+
 def structures(data: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     rows, first = [], {}
     cut = origins(data)
@@ -91,10 +104,10 @@ def structures(data: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         for i, uid in enumerate(sf.uids):
             m = sf.fitted_[i, 0].model_
             p, q, P, Q, _, d, D = m["arma"]
-            ma = [abs(v) for k, v in m["coef"].items() if k.startswith("ma")]
+            theta = [v for k, v in m["coef"].items() if k.startswith("ma")]
             rows.append({"unique_id": uid, "cutoff": cutoff, "structure": arima_string(m).strip(),
                          "p": p, "d": d, "q": q, "n_regressors": sum(k.startswith("ex_") for k in m["coef"]),
-                         "ma_at_boundary": bool(ma and max(ma) > 0.99)})
+                         "min_ma_root_modulus": ma_root_modulus(theta)})
             if cutoff == cut[0]:
                 first[uid] = m
     return pd.DataFrame(rows), first
@@ -175,7 +188,8 @@ def main() -> None:
     print(summary.to_string(index=False))
     print("\n", comp.to_string(index=False))
     print("\nd selected:", struct["d"].value_counts().to_dict(),
-          "| MA at boundary:", int(struct["ma_at_boundary"].sum()), "of", len(struct),
+          "| MA root within 1% of the unit circle:", int((struct["min_ma_root_modulus"] < 1.01).sum()),
+          "of", len(struct),
           "| regressors kept:", struct["n_regressors"].value_counts().to_dict())
     print(struct.groupby("unique_id")["structure"].agg(lambda s: s.mode().iloc[0]).to_string())
     print("\n", checks.to_string(index=False))

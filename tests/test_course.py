@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 from course_data import citywide_series, origins
-from course_dlr import REGRESSORS, with_regressors
+from course_dlr import REGRESSORS, ma_root_modulus, with_regressors
 from course_ols import design, forecast
 from course_structure import ets_row, usable_residuals
 
@@ -77,3 +77,11 @@ def test_dynamic_regression_uses_the_ols_regressors():
     expected = design(ds, ds[0]).drop(columns="const")
     assert list(X.columns) == list(expected.columns)
     assert np.allclose(X.to_numpy(), expected.to_numpy())
+
+
+def test_ma_root_modulus():
+    assert ma_root_modulus([]) == float("inf")
+    assert np.isclose(ma_root_modulus([0.5]), 2.0)        # 1 + 0.5 z: root at -2
+    assert np.isclose(ma_root_modulus([-1.0]), 1.0)       # unit root
+    # 1 + 0.5 z - 0.5 z^2 = (1 + z)(1 - 0.5 z): roots -1 and 2
+    assert np.isclose(ma_root_modulus([0.5, -0.5]), 1.0)

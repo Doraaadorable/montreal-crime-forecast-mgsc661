@@ -21,7 +21,7 @@ police-recorded incidents (2015 to 2026) in five categories. At 77 rolling forec
 exponential smoothing (ETS) and ARIMA with a same-month-last-year benchmark, and examine the
 selected model structures, residuals and prediction intervals. ETS cut the benchmark's error
 by 40% one month ahead but only 8% six months ahead. Adding ARIMA errors cut the regression's
-one-month error by 45%, but its fixed trend still hurt at longer horizons. When vehicle
+one-month error by 45%, but it still did less well at longer horizons. When vehicle
 thefts more than doubled between 2020 and 2023, no method anticipated the rise, although
 residual checks before it detected no autocorrelation; a monitor on forecast errors raised
 alarms in 2021. We show what these errors mean for capacity plans and when to rely on
@@ -82,7 +82,7 @@ exactly the same test.
 
 **On slide:** OLS residual ACF for break and enter, 2015–2019 · autocorrelated residuals in
 all 5 categories (DW 1.07–1.63; Ljung–Box p < 0.025) · 80% intervals covered only 56% ·
-same regressors with ARIMA errors (Lecture 11): residual autocorrelation largely removed, intervals
+same regressors with ARIMA errors (Lecture 11): residual autocorrelation substantially reduced, intervals
 cover 62% ·
 what the two models do: ETS updates its estimated level, trend and seasonality as each month
 arrives; ARIMA models dependence over time, differencing where needed · most common
@@ -101,7 +101,7 @@ Holt-Winters (trend + season) in 20% of ETS fits; seasonal ARIMA in 87%.
 autocorrelated in every category: this month's error predicts next month's. The conventional
 OLS intervals covered only 56% of outcomes instead of 80%; residual dependence and a fixed
 trend both limit this specification. Following Lecture 11, we kept the same regressors and
-modelled the error as ARIMA: a dynamic regression. That largely removes the residual autocorrelation
+modelled the error as ARIMA: a dynamic regression. That substantially reduces the residual autocorrelation
 and lifts coverage to 62%, still below the time-series models. ETS updates its level, trend
 and seasonality as each month arrives, and ARIMA models the dependence directly, differencing
 where needed. We recorded the structure each one selected at every forecast date. Most ETS
@@ -124,10 +124,10 @@ improves. Six months ahead the gain shrinks to 8%, and since 2023 it is no longe
 and ARIMA are statistically indistinguishable: error ratio 1.00. The regression is not
 clearly different from the benchmark overall (1.17, interval 0.98 to 1.41), and is clearly
 worse six months ahead. Giving the same regression ARIMA errors cuts its one-month error by
-45%, to the level of ETS, but it falls behind again further ahead: six months out it is no
-better than the benchmark. So ignoring the error dependence costs most in the short run, and
-the fixed trend costs most in the long run. The value of these models is mainly in the short
-run.
+45%, with no clear difference from ETS, but it falls behind again further ahead: six months
+out it is no better than the benchmark. Modelling the error dependence substantially
+improves short-term forecasts, but the regression still performs less well at longer
+horizons. The value of these models is mainly in the short run.
 
 ### 6. Vehicle theft: a surge no method anticipated (1:30)
 

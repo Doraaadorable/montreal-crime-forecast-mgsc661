@@ -39,7 +39,7 @@ def fig_mase_with_ols() -> None:
     ax.set_xlabel("Months ahead")
     ax.set_ylabel("MASE (lower is better)")
     ax.set_title("ARIMA errors close the regression's gap one month ahead;\n"
-                 "with its fixed trend, it falls behind at longer horizons")
+                 "it still falls behind at longer horizons")
     ax.set_xticks(table.index)
     ax.grid(axis="x", visible=False)
     ax.legend(loc="center left", bbox_to_anchor=(1.0, 0.5))

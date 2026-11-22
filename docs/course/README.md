@@ -70,8 +70,9 @@ fixed in advance by the standard rule; lag 12 as a check).
 **The same regression with ARIMA errors (added after Lecture 11).** HAC standard errors fix
 the inference but not the forecasts. A dynamic regression keeps the PoC's regressors (trend
 and 11 month dummies, known in advance) and models the error as ARIMA, estimated jointly, as
-`auto.arima(y, xreg = X)` in Lab 11. Errors are non-seasonal because the month dummies
-already carry the seasonality. In the same 77-origin test (`results/course/dlr_*`):
+`auto.arima(y, xreg = X)` in Lab 11. As a controlled extension of the PoC regression, the
+errors are non-seasonal ARIMA: the month dummies represent fixed seasonal effects, and no
+seasonal AR or MA error terms are added. In the same 77-origin test (`results/course/dlr_*`):
 
 | | MASE, all | 1 month | 3 months | 6 months | 80% coverage |
 |---|---|---|---|---|---|
@@ -80,18 +81,23 @@ already carry the seasonality. In the same 77-origin test (`results/course/dlr_*
 | Same month last year | 1.25 | 1.25 | 1.25 | 1.23 | 73% |
 | ETS | 1.01 | 0.75 | 1.04 | 1.13 | 72% |
 
-- Modelling the error dependence helps most in the short run: one month ahead the error is
-  45% below OLS (ratio 0.55, 95% interval 0.45 to 0.63) and not distinguishable from ETS
-  (0.99, 0.89 to 1.12).
-- The fixed trend and month profile still limit it further ahead: six months ahead it is not
-  clearly different from the benchmark (1.06, 0.92 to 1.25) and its error is 16% above ETS
-  (1.16, 0.99 to 1.43).
-- Its 80% intervals covered 62% of outcomes, better than OLS but below ETS, so error
-  dependence explains part of the OLS undercoverage, not all of it.
-- At the first origin the regression errors are autocorrelated (lag-1 ACF 0.18 to 0.45);
-  the innovation residuals are not (−0.07 to 0.03), and Ljung–Box detects no autocorrelation
-  at lag 12 except for robbery (p = 0.013). Every one of the 385 fits selected d = 0 and kept
-  all 12 regressors; 32 fits (8%) had an MA coefficient at the invertibility boundary.
+- Modelling the error dependence substantially improves short-term forecasts: one month
+  ahead the error is 45% below OLS (ratio 0.55, 95% interval 0.45 to 0.63), and no clear
+  difference from ETS was detected (0.99, 0.89 to 1.12).
+- The regression still performs less well at longer horizons: six months ahead it is not
+  clearly different from the benchmark (1.06, 0.92 to 1.25), and its error is 16% above ETS
+  (1.16, 0.99 to 1.43). This comparison does not isolate which part of the specification
+  causes that.
+- Its 80% intervals covered 62% of outcomes: better than OLS, still well below 80% and
+  below ETS.
+- At the first origin the regression errors are autocorrelated (lag-1 ACF 0.18 to 0.45) and
+  the innovation residuals much less so (−0.07 to 0.03). Ljung–Box detects autocorrelation at
+  lag 12 only for robbery (p = 0.013), but at lag 24 also for break and enter (0.024) and
+  theft from vehicle (0.015): the dependence is substantially reduced, not removed.
+- All 385 fits selected d = 0 and kept all 12 regressors. Checking the roots of the MA
+  polynomial, 30 fits have an MA root on the unit circle (modulus 0.9999 to 1.0002) and 2
+  (robbery, ARIMA(1,0,1) errors) are not invertible (modulus 0.50 and 0.52). They are kept
+  as fitted; they are 12 of the 2,310 forecasts.
 - On vehicle theft in 2021 it fails like the other methods (MASE 2.76, 80% coverage 25%).
 
 **What ETS and ARIMA chose.** Across 77 origins × 5 categories:
