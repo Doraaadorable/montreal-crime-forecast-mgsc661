@@ -26,6 +26,14 @@ Outputs (results/course/):
     dlr_comparisons.csv               error ratios with 95% block-bootstrap intervals
     dlr_structures.csv                selected error structure at every origin
     dlr_first_origin_checks.csv       coefficients and residual checks at the first origin
+    dlr_sensitivity.csv               main results with and without the non-invertible fits
+
+Two fits (robbery, ARIMA(1,0,1) errors) are not invertible. AutoARIMA's search is meant to
+reject candidates with an AR or MA root within 1.01 of the unit circle, but in
+statsforecast 2.1.1 that check is skipped when the model has a single AR or MA term (an index
+that starts at 0 is tested with "> 0"), so MA(1) fits are not screened. All flagged fits
+here have one MA term. They are kept as fitted; dlr_sensitivity.csv shows the results with
+the affected category-origin pairs removed from every method.
 
 Usage:
     python src/course_dlr.py     # about 4 minutes on 4 cores
@@ -137,6 +145,25 @@ def first_origin_checks(first: dict, data: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def sensitivity(long: pd.DataFrame, struct: pd.DataFrame) -> pd.DataFrame:
+    """Main DLR results with and without the category-origin pairs whose fit is not invertible.
+
+    The pairs are removed from every method, so all methods are compared on the same records.
+    """
+    bad = struct.loc[struct["min_ma_root_modulus"] < 0.99, ["unique_id", "cutoff"]]
+    drop = long.set_index(["unique_id", "cutoff"]).index.isin(bad.set_index(["unique_id", "cutoff"]).index)
+    rows = []
+    for sample, data in [("all forecasts", long), ("non-invertible fits removed", long[~drop])]:
+        s = summarize(data[data["model"] == "DLR"], ["model"]).iloc[0]
+        row = {"sample": sample, "n_dlr_forecasts": int(s["n"]), "dlr_MASE": s["MASE"],
+               "dlr_coverage80": s["coverage80"], "dlr_interval_score80": s["interval_score80"]}
+        for _, r in comparisons(data).iterrows():
+            key = f"vs_{r['B']}_{r['horizons'].replace(' ', '_')}"
+            row[key] = f"{r['error_ratio']:.3f} ({r['ci_low']:.3f}-{r['ci_high']:.3f})"
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
 def comparisons(long: pd.DataFrame) -> pd.DataFrame:
     by = {m: g for m, g in long.groupby("model")}
 
@@ -182,6 +209,8 @@ def main() -> None:
     struct.to_csv(COURSE_RESULTS / "dlr_structures.csv", index=False)
     checks = first_origin_checks(first, data)
     checks.to_csv(COURSE_RESULTS / "dlr_first_origin_checks.csv", index=False)
+    sens = sensitivity(long, struct)
+    sens.to_csv(COURSE_RESULTS / "dlr_sensitivity.csv", index=False)
 
     vt = long[(long["unique_id"] == "Vehicle theft") & (long["ds"].dt.year == 2021)]
     pd.set_option("display.width", 220)
@@ -193,6 +222,7 @@ def main() -> None:
           "| regressors kept:", struct["n_regressors"].value_counts().to_dict())
     print(struct.groupby("unique_id")["structure"].agg(lambda s: s.mode().iloc[0]).to_string())
     print("\n", checks.to_string(index=False))
+    print("\n", sens.T.to_string())
     print("\nVehicle theft, 2021 forecast months:\n",
           summarize(vt, ["model"])[["MASE", "coverage80"]].to_string())
 

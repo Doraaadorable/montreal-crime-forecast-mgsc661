@@ -186,7 +186,8 @@ check these rules on new months as the city publishes them. Thank you.
 ## Backup slides
 
 1. Regression with ARIMA errors (Lecture 11): accuracy and coverage by horizon, error
-   ratios, structures selected (`results/course/dlr_*`)
+   ratios, structures selected, and the check without the two non-invertible fits
+   (`results/course/dlr_*`)
 2. Which differences are real: models and horizons, including the OLS comparisons
    (`results/significance.csv`, `results/course/ols_comparisons.csv`)
 3. Which differences are real: categories and districts

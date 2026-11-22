@@ -96,8 +96,12 @@ seasonal AR or MA error terms are added. In the same 77-origin test (`results/co
   theft from vehicle (0.015): the dependence is substantially reduced, not removed.
 - All 385 fits selected d = 0 and kept all 12 regressors. Checking the roots of the MA
   polynomial, 30 fits have an MA root on the unit circle (modulus 0.9999 to 1.0002) and 2
-  (robbery, ARIMA(1,0,1) errors) are not invertible (modulus 0.50 and 0.52). They are kept
-  as fitted; they are 12 of the 2,310 forecasts.
+  (robbery, ARIMA(1,0,1) errors) are not invertible (modulus 0.50 and 0.52). AutoARIMA's
+  search is meant to reject such candidates, but in statsforecast 2.1.1 the root check is
+  skipped for models with a single MA term, and all 32 flagged fits have one. The fits are
+  kept as estimated; removing the two non-invertible category-origin pairs (12 forecasts)
+  from every method changes no error ratio by more than 0.005, and the one-month ratio to
+  OLS stays 0.55 (0.45 to 0.63) (`results/course/dlr_sensitivity.csv`).
 - On vehicle theft in 2021 it fails like the other methods (MASE 2.76, 80% coverage 25%).
 
 **What ETS and ARIMA chose.** Across 77 origins × 5 categories:
