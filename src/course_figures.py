@@ -1,10 +1,11 @@
 """Figures for the course report and slides.
 
-    figures/course/mase_by_horizon_with_ols.png   accuracy by horizon, the PoC regression added
+    figures/course/mase_by_horizon_with_ols.png   accuracy by horizon, the PoC regression and its
+                                                  ARIMA-error version added
     figures/course/rolling_origins.png            how the 77-origin rolling validation works
 
 Usage:
-    python src/course_figures.py     # needs results/course/ols_summary_by_horizon.csv
+    python src/course_figures.py     # needs the course_ols.py and course_dlr.py outputs
 """
 from __future__ import annotations
 
@@ -16,8 +17,8 @@ import figures
 from course_data import COURSE_FIGURES, COURSE_RESULTS
 
 LABELS = {"AutoETS": "ETS", "AutoARIMA": "ARIMA", "SeasonalNaive": "Same month last year",
-          "OLS": "OLS trend + month (PoC)"}
-COLORS = {**figures.MODEL_COLORS, "OLS": "#7a5195"}
+          "OLS": "OLS trend + month (PoC)", "DLR": "Same regression, ARIMA errors"}
+COLORS = {**figures.MODEL_COLORS, "OLS": "#7a5195", "DLR": "#1b8a6b"}
 
 
 def save(fig: plt.Figure, name: str) -> None:
@@ -29,14 +30,16 @@ def save(fig: plt.Figure, name: str) -> None:
 def fig_mase_with_ols() -> None:
     table = pd.read_csv(COURSE_RESULTS / "ols_summary_by_horizon.csv").pivot(
         index="horizon", columns="model", values="MASE")
+    dlr = pd.read_parquet(COURSE_RESULTS / "dlr_forecasts.parquet")
+    table["DLR"] = dlr.groupby("horizon")["abs_scaled_error"].mean()
     fig, ax = plt.subplots(figsize=(8, 4.6))
-    for model in ["OLS", "SeasonalNaive", "AutoARIMA", "AutoETS"]:
+    for model in ["OLS", "DLR", "SeasonalNaive", "AutoARIMA", "AutoETS"]:
         ax.plot(table.index, table[model], color=COLORS[model], lw=2, marker="o", ms=5,
-                ls="--" if model == "OLS" else "-", label=LABELS[model])
+                ls="--" if model in ("OLS", "DLR") else "-", label=LABELS[model])
     ax.set_xlabel("Months ahead")
     ax.set_ylabel("MASE (lower is better)")
-    ax.set_title("ETS and ARIMA gain most one month ahead;\nthe regression has higher average "
-                 "error than the benchmark at every horizon")
+    ax.set_title("ARIMA errors close the regression's gap one month ahead;\n"
+                 "with its fixed trend, it falls behind at longer horizons")
     ax.set_xticks(table.index)
     ax.grid(axis="x", visible=False)
     ax.legend(loc="center left", bbox_to_anchor=(1.0, 0.5))

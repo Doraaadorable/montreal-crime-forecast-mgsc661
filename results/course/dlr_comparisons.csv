@@ -1,0 +1,13 @@
+A,B,horizons,error_ratio,ci_low,ci_high
+DLR,OLS,all horizons,0.737,0.659,0.816
+DLR,OLS,1 month ahead,0.548,0.454,0.628
+DLR,OLS,3 months ahead,0.732,0.648,0.818
+DLR,OLS,6 months ahead,0.84,0.775,0.908
+DLR,SeasonalNaive,all horizons,0.866,0.773,0.979
+DLR,SeasonalNaive,1 month ahead,0.597,0.527,0.647
+DLR,SeasonalNaive,3 months ahead,0.846,0.754,0.945
+DLR,SeasonalNaive,6 months ahead,1.064,0.924,1.246
+DLR,AutoETS,all horizons,1.069,0.927,1.302
+DLR,AutoETS,1 month ahead,0.989,0.893,1.118
+DLR,AutoETS,3 months ahead,1.017,0.876,1.252
+DLR,AutoETS,6 months ahead,1.161,0.994,1.431

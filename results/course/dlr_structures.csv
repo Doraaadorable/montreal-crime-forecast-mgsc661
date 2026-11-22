@@ -1,0 +1,386 @@
+unique_id,cutoff,structure,p,d,q,n_regressors,ma_at_boundary
+Break and enter,2019-12-01,"Regression with ARIMA(2,0,0) errors",2,0,0,12,False
+Mischief,2019-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2019-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2019-12-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,True
+Vehicle theft,2019-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2020-01-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2020-01-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2020-01-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2020-01-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,True
+Vehicle theft,2020-01-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2020-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2020-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2020-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2020-02-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,True
+Vehicle theft,2020-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2020-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2020-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2020-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2020-03-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,True
+Vehicle theft,2020-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2020-04-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2020-04-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2020-04-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2020-04-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,True
+Vehicle theft,2020-04-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2020-05-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2020-05-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2020-05-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2020-05-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,True
+Vehicle theft,2020-05-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2020-06-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2020-06-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2020-06-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2020-06-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,True
+Vehicle theft,2020-06-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2020-07-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2020-07-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2020-07-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2020-07-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,True
+Vehicle theft,2020-07-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2020-08-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2020-08-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2020-08-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2020-08-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,True
+Vehicle theft,2020-08-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2020-09-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2020-09-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2020-09-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2020-09-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,True
+Vehicle theft,2020-09-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2020-10-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2020-10-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2020-10-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2020-10-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2020-10-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2020-11-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2020-11-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2020-11-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2020-11-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2020-11-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2020-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2020-12-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2020-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2020-12-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,True
+Vehicle theft,2020-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2021-01-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2021-01-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2021-01-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2021-01-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2021-01-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2021-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2021-02-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2021-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2021-02-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2021-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2021-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2021-03-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2021-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2021-03-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2021-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2021-04-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2021-04-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2021-04-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2021-04-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2021-04-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2021-05-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2021-05-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2021-05-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2021-05-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2021-05-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2021-06-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2021-06-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2021-06-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Theft from vehicle,2021-06-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2021-06-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2021-07-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2021-07-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2021-07-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Theft from vehicle,2021-07-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2021-07-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2021-08-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2021-08-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2021-08-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Theft from vehicle,2021-08-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2021-08-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2021-09-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2021-09-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2021-09-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Theft from vehicle,2021-09-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2021-09-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2021-10-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2021-10-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2021-10-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Theft from vehicle,2021-10-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2021-10-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2021-11-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2021-11-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2021-11-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Theft from vehicle,2021-11-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2021-11-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2021-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2021-12-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2021-12-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Theft from vehicle,2021-12-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2021-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2022-01-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2022-01-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2022-01-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Theft from vehicle,2022-01-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2022-01-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2022-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2022-02-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2022-02-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Theft from vehicle,2022-02-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Vehicle theft,2022-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2022-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2022-03-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2022-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2022-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2022-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2022-04-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2022-04-01,"Regression with ARIMA(0,0,1) errors",0,0,1,12,False
+Robbery,2022-04-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2022-04-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2022-04-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2022-05-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2022-05-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2022-05-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2022-05-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2022-05-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2022-06-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2022-06-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2022-06-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2022-06-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2022-06-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2022-07-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2022-07-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2022-07-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2022-07-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2022-07-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2022-08-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2022-08-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2022-08-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2022-08-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2022-08-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2022-09-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2022-09-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2022-09-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2022-09-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2022-09-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2022-10-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2022-10-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2022-10-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2022-10-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2022-10-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2022-11-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2022-11-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2022-11-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2022-11-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2022-11-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2022-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2022-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2022-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Theft from vehicle,2022-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2022-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2023-01-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2023-01-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2023-01-01,"Regression with ARIMA(3,0,0) errors",3,0,0,12,False
+Theft from vehicle,2023-01-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2023-01-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2023-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2023-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2023-02-01,"Regression with ARIMA(3,0,0) errors",3,0,0,12,False
+Theft from vehicle,2023-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2023-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2023-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Mischief,2023-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2023-03-01,"Regression with ARIMA(3,0,0) errors",3,0,0,12,False
+Theft from vehicle,2023-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2023-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2023-04-01,"Regression with ARIMA(2,0,0) errors",2,0,0,12,False
+Mischief,2023-04-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2023-04-01,"Regression with ARIMA(3,0,0) errors",3,0,0,12,False
+Theft from vehicle,2023-04-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2023-04-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2023-05-01,"Regression with ARIMA(2,0,0) errors",2,0,0,12,False
+Mischief,2023-05-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2023-05-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2023-05-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2023-05-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2023-06-01,"Regression with ARIMA(2,0,0) errors",2,0,0,12,False
+Mischief,2023-06-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2023-06-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2023-06-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2023-06-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2023-07-01,"Regression with ARIMA(2,0,0) errors",2,0,0,12,False
+Mischief,2023-07-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2023-07-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2023-07-01,"Regression with ARIMA(1,0,3) errors",1,0,3,12,False
+Vehicle theft,2023-07-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2023-08-01,"Regression with ARIMA(2,0,0) errors",2,0,0,12,False
+Mischief,2023-08-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2023-08-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2023-08-01,"Regression with ARIMA(1,0,3) errors",1,0,3,12,False
+Vehicle theft,2023-08-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2023-09-01,"Regression with ARIMA(2,0,0) errors",2,0,0,12,False
+Mischief,2023-09-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2023-09-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2023-09-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2023-09-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2023-10-01,"Regression with ARIMA(2,0,0) errors",2,0,0,12,False
+Mischief,2023-10-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2023-10-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,True
+Theft from vehicle,2023-10-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2023-10-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2023-11-01,"Regression with ARIMA(2,0,0) errors",2,0,0,12,False
+Mischief,2023-11-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2023-11-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2023-11-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2023-11-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2023-12-01,"Regression with ARIMA(2,0,0) errors",2,0,0,12,False
+Mischief,2023-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2023-12-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2023-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2023-12-01,"Regression with ARIMA(2,0,1) errors",2,0,1,12,True
+Break and enter,2024-01-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2024-01-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2024-01-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2024-01-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2024-01-01,"Regression with ARIMA(2,0,1) errors",2,0,1,12,True
+Break and enter,2024-02-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2024-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Robbery,2024-02-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2024-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2024-02-01,"Regression with ARIMA(2,0,1) errors",2,0,1,12,True
+Break and enter,2024-03-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2024-03-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2024-03-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2024-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2024-03-01,"Regression with ARIMA(2,0,1) errors",2,0,1,12,True
+Break and enter,2024-04-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2024-04-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2024-04-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2024-04-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2024-04-01,"Regression with ARIMA(2,0,1) errors",2,0,1,12,True
+Break and enter,2024-05-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2024-05-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2024-05-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2024-05-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2024-05-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2024-06-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2024-06-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2024-06-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2024-06-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2024-06-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2024-07-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2024-07-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2024-07-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2024-07-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Vehicle theft,2024-07-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2024-08-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2024-08-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2024-08-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2024-08-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2024-08-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2024-09-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2024-09-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2024-09-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2024-09-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2024-09-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2024-10-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2024-10-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2024-10-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2024-10-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2024-10-01,"Regression with ARIMA(2,0,1) errors",2,0,1,12,True
+Break and enter,2024-11-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2024-11-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2024-11-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2024-11-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2024-11-01,"Regression with ARIMA(3,0,1) errors",3,0,1,12,True
+Break and enter,2024-12-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2024-12-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2024-12-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,True
+Theft from vehicle,2024-12-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2024-12-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2025-01-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2025-01-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2025-01-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2025-01-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2025-01-01,"Regression with ARIMA(2,0,1) errors",2,0,1,12,True
+Break and enter,2025-02-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2025-02-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2025-02-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2025-02-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2025-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2025-03-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2025-03-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2025-03-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2025-03-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2025-03-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2025-04-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2025-04-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2025-04-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2025-04-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2025-04-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2025-05-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2025-05-01,"Regression with ARIMA(3,0,0) errors",3,0,0,12,False
+Robbery,2025-05-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2025-05-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2025-05-01,"Regression with ARIMA(2,0,1) errors",2,0,1,12,True
+Break and enter,2025-06-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2025-06-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2025-06-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2025-06-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2025-06-01,"Regression with ARIMA(2,0,1) errors",2,0,1,12,True
+Break and enter,2025-07-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2025-07-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2025-07-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2025-07-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2025-07-01,"Regression with ARIMA(2,0,1) errors",2,0,1,12,True
+Break and enter,2025-08-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2025-08-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2025-08-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2025-08-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2025-08-01,"Regression with ARIMA(3,0,1) errors",3,0,1,12,True
+Break and enter,2025-09-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2025-09-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2025-09-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2025-09-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2025-09-01,"Regression with ARIMA(3,0,1) errors",3,0,1,12,True
+Break and enter,2025-10-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2025-10-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2025-10-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2025-10-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2025-10-01,"Regression with ARIMA(3,0,1) errors",3,0,1,12,True
+Break and enter,2025-11-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2025-11-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2025-11-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2025-11-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2025-11-01,"Regression with ARIMA(3,0,1) errors",3,0,1,12,True
+Break and enter,2025-12-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Mischief,2025-12-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2025-12-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2025-12-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2025-12-01,"Regression with ARIMA(3,0,1) errors",3,0,1,12,True
+Break and enter,2026-01-01,"Regression with ARIMA(2,0,1) errors",2,0,1,12,False
+Mischief,2026-01-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2026-01-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2026-01-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2026-01-01,"Regression with ARIMA(3,0,1) errors",3,0,1,12,True
+Break and enter,2026-02-01,"Regression with ARIMA(2,0,1) errors",2,0,1,12,False
+Mischief,2026-02-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2026-02-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2026-02-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2026-02-01,"Regression with ARIMA(1,0,0) errors",1,0,0,12,False
+Break and enter,2026-03-01,"Regression with ARIMA(2,0,1) errors",2,0,1,12,False
+Mischief,2026-03-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2026-03-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2026-03-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2026-03-01,"Regression with ARIMA(3,0,1) errors",3,0,1,12,True
+Break and enter,2026-04-01,"Regression with ARIMA(2,0,1) errors",2,0,1,12,False
+Mischief,2026-04-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Robbery,2026-04-01,"Regression with ARIMA(1,0,1) errors",1,0,1,12,False
+Theft from vehicle,2026-04-01,"Regression with ARIMA(1,0,2) errors",1,0,2,12,False
+Vehicle theft,2026-04-01,"Regression with ARIMA(3,0,1) errors",3,0,1,12,True

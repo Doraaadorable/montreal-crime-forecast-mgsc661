@@ -29,7 +29,7 @@ Each item has a concrete output that shows who did it.
 | Interpret the ETS and ARIMA structures and residual checks | Report section and slide 4 | |
 | Vehicle theft case: forecasts, intervals, CUSUM alarms | Slide 6 and report section | |
 | Planning example or demo; recommendations and limits | Slides 7 and 8 | |
-| Read the 18 November panel data slides; decide whether a panel model answers a question the project has (default: no) | A short note with the reason | |
+| Interpret the regression with ARIMA errors (added after Lecture 11): what it fixes and what it does not | Slides 5–6 and report section |
 | Title and abstract (23 Nov), slides (24 Nov), rehearsal to 10 minutes | Submitted files | |
 | Final report (6 pages + appendix, 12 Dec): editing; every number checked against `results/` | Submitted report | |
 

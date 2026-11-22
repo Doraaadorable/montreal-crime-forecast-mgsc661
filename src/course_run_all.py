@@ -1,4 +1,4 @@
-"""Run the MGSC 661 course analyses. About 4 minutes on 4 cores; no download needed.
+"""Run the MGSC 661 course analyses. About 9 minutes on 4 cores; no download needed.
 
 They read the frozen snapshot (data/snapshots/2026-11-15.csv.gz) and the committed
 backtest results, so they give the same numbers on any machine with requirements.txt.
@@ -16,6 +16,7 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parent
 STEPS = [
     "course_ols.py",          # PoC regression in the 77-origin backtest, OLS diagnostics
+    "course_dlr.py",          # PoC regression with ARIMA errors (Lecture 11)
     "course_structure.py",    # ETS / ARIMA structures at every origin, residual checks
     "course_bilan_check.py",  # consistency with official monthly statistics
     "course_figures.py",      # accuracy by horizon with OLS, rolling-origin diagram

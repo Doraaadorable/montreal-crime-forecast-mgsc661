@@ -1,0 +1,6 @@
+unique_id,structure,trend_coef,trend_se,n_innovations,ljung_box_df_reduction,ljung_box_p_lag12,ljung_box_p_lag24,innovation_lag1_acf,regression_error_lag1_acf
+Break and enter,"Regression with ARIMA(2,0,0) errors",-5.45,0.57,60,2,0.125,0.024,-0.03,0.45
+Mischief,"Regression with ARIMA(1,0,0) errors",-3.62,0.37,60,1,0.186,0.386,0.03,0.36
+Robbery,"Regression with ARIMA(1,0,0) errors",-0.68,0.15,60,1,0.013,0.012,-0.07,0.42
+Theft from vehicle,"Regression with ARIMA(1,0,1) errors",-5.13,0.44,60,2,0.135,0.015,-0.01,0.18
+Vehicle theft,"Regression with ARIMA(1,0,0) errors",-0.5,0.26,60,1,0.24,0.135,-0.05,0.44

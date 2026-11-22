@@ -67,6 +67,33 @@ dependence directly, which is the reason to move to them. For the same reason, t
 coefficient tables report Newey–West (HAC) standard errors next to the usual ones (lag 3,
 fixed in advance by the standard rule; lag 12 as a check).
 
+**The same regression with ARIMA errors (added after Lecture 11).** HAC standard errors fix
+the inference but not the forecasts. A dynamic regression keeps the PoC's regressors (trend
+and 11 month dummies, known in advance) and models the error as ARIMA, estimated jointly, as
+`auto.arima(y, xreg = X)` in Lab 11. Errors are non-seasonal because the month dummies
+already carry the seasonality. In the same 77-origin test (`results/course/dlr_*`):
+
+| | MASE, all | 1 month | 3 months | 6 months | 80% coverage |
+|---|---|---|---|---|---|
+| OLS (PoC) | 1.46 | 1.36 | 1.44 | 1.56 | 56% |
+| Same regression, ARIMA errors | 1.08 | 0.74 | 1.06 | 1.31 | 62% |
+| Same month last year | 1.25 | 1.25 | 1.25 | 1.23 | 73% |
+| ETS | 1.01 | 0.75 | 1.04 | 1.13 | 72% |
+
+- Modelling the error dependence helps most in the short run: one month ahead the error is
+  45% below OLS (ratio 0.55, 95% interval 0.45 to 0.63) and not distinguishable from ETS
+  (0.99, 0.89 to 1.12).
+- The fixed trend and month profile still limit it further ahead: six months ahead it is not
+  clearly different from the benchmark (1.06, 0.92 to 1.25) and its error is 16% above ETS
+  (1.16, 0.99 to 1.43).
+- Its 80% intervals covered 62% of outcomes, better than OLS but below ETS, so error
+  dependence explains part of the OLS undercoverage, not all of it.
+- At the first origin the regression errors are autocorrelated (lag-1 ACF 0.18 to 0.45);
+  the innovation residuals are not (−0.07 to 0.03), and Ljung–Box detects no autocorrelation
+  at lag 12 except for robbery (p = 0.013). Every one of the 385 fits selected d = 0 and kept
+  all 12 regressors; 32 fits (8%) had an MA coefficient at the invertibility boundary.
+- On vehicle theft in 2021 it fails like the other methods (MASE 2.76, 80% coverage 25%).
+
 **What ETS and ARIMA chose.** Across 77 origins × 5 categories:
 
 - ETS included a trend in 20% of fits and seasonality in 66%. Only fits with both a trend
@@ -115,6 +142,7 @@ Original study (already run; outputs committed)
 Course additions (python src/course_run_all.py)
   data/snapshots/2026-11-15.csv.gz (monthly counts from the same download, committed)
     ├─> course_ols.py ─────────┐   OLS at the same 77 origins; compared with the
+    ├─> course_dlr.py ─────────┤   same regression with ARIMA errors (Lecture 11)
     │                          ├── committed backtest results above
     ├─> course_structure.py ───┘   refits ETS and ARIMA; checks they match the backtest
     └─> course_bilan_check.py <── data/bilan/ (official monthly statistics)
@@ -125,12 +153,14 @@ Course additions (python src/course_run_all.py)
 |---|---|
 | `src/course_data.py` | Citywide series from the frozen snapshot; the 77 origins |
 | `src/course_ols.py` | `results/course/ols_*`, `figures/course/ols_residual_acf.png` |
+| `src/course_dlr.py` | `results/course/dlr_*` |
 | `src/course_structure.py` | `results/course/model_structures.csv`, `structure_frequency.csv`, `structure_selected_origins.csv`, `residual_checks_first_origin.csv`, `figures/course/differencing_acf.png`, `figures/course/residuals_vehicle_theft.png` |
 | `src/course_bilan_check.py` | `results/course/bilan_consistency.csv` |
 | `src/course_figures.py` | `figures/course/mase_by_horizon_with_ols.png`, `figures/course/rolling_origins.png` |
 | `course/r/check_first_origin.R` | `course/r/r_first_origin_structures.csv` (not yet run) |
 
-Choices fixed before looking at results: the OLS specification (identical to the PoC), the
+Choices fixed before looking at results: the OLS specification (identical to the PoC) and its
+regressors in the dynamic regression, the
 77 origins and 1 to 6 month horizons of the main backtest, and three origins for the
 structure tables (first, December 2022, last).
 
@@ -138,7 +168,7 @@ structure tables (first, December 2022, last).
 
 ```bash
 pip install -r requirements.txt pytest
-python src/course_run_all.py      # about 4 minutes, no download needed
+python src/course_run_all.py      # about 9 minutes, no download needed
 pytest -q
 ```
 

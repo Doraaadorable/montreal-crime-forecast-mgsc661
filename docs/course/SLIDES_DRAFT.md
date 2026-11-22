@@ -14,17 +14,18 @@ Draft text for the title, abstract and slides, with speaker notes. Timings follo
 
 Police planners need estimates of next month's workload, but a forecast is only useful if
 they know when to rely on it. Our proof of concept fitted a trend-and-month regression to 44
-months of official SPVM statistics. Its residuals were autocorrelated and the series was too
-short for repeated testing, so we moved to 142 months of police-recorded incidents (2015 to
-2026) in five categories. We compare the regression, exponential smoothing (ETS) and ARIMA
-with a same-month-last-year benchmark at 77 rolling forecast origins, 1 to 6 months ahead, and
-examine the model structures selected, their residuals and their prediction intervals. ETS
-cut the benchmark's error by 40% one month ahead but only 8% six months ahead. The regression
-did not beat the benchmark, and its 80% intervals covered 56% of outcomes. When vehicle thefts
-more than doubled between 2020 and 2023, no method anticipated the rise, although residual
-checks before it detected no autocorrelation. A monitor on forecast errors raised alarms in
-2021. We show what these errors mean for capacity plans and propose rules for when to rely on
-forecasts and when to review them. (186 words)
+months of official SPVM statistics. Its residuals were autocorrelated, and the series was too
+short to test forecasts across different periods, so we moved to 142 months of
+police-recorded incidents (2015 to 2026) in five categories. At 77 rolling forecast origins,
+1 to 6 months ahead, we compare the regression, the same regression with ARIMA errors,
+exponential smoothing (ETS) and ARIMA with a same-month-last-year benchmark, and examine the
+selected model structures, residuals and prediction intervals. ETS cut the benchmark's error
+by 40% one month ahead but only 8% six months ahead. Adding ARIMA errors cut the regression's
+one-month error by 45%, but its fixed trend still hurt at longer horizons. When vehicle
+thefts more than doubled between 2020 and 2023, no method anticipated the rise, although
+residual checks before it detected no autocorrelation; a monitor on forecast errors raised
+alarms in 2021. We show what these errors mean for capacity plans and when to rely on
+forecasts or review them. (192 words)
 
 ## Slides
 
@@ -33,8 +34,8 @@ forecasts and when to review them. (186 words)
 **On slide:** When can monthly crime forecasts be trusted for planning? · Users: public safety
 planners preparing monthly workload and capacity · PoC card: official SPVM monthly
 statistics, Jan 2023 – Aug 2026 (44 months); OLS with a linear trend and 11 month dummies;
-benchmark "same month last year"; one six-month holdout, plus a short one-month-ahead check; hypothesis: largest gains where
-seasonality is strong and stable.
+benchmark "same month last year"; one six-month holdout, plus a short one-month-ahead
+check; hypothesis: largest gains where seasonality is strong and stable.
 
 **Notes:** Planners who prepare monthly workload need to know how many incidents to expect
 next month. A forecast helps only if they also know when to trust it. In our PoC, we used the
@@ -45,9 +46,8 @@ held up.
 
 ### 2. Two PoC limits changed the plan (1:00)
 
-**On slide:** PoC limits: 44 months (limited history for fitting seasonal models and testing across
-different periods);
-Durbin–Watson 1.02 (autocorrelated residuals) · Change of data, a trade-off: official
+**On slide:** PoC limits: 44 months (limited history for fitting seasonal models and testing
+across different periods); Durbin–Watson 1.02 (autocorrelated residuals) · Change of data, a trade-off: official
 statistics (all offences, from 2023) vs incident records (5 categories, from 2015), long
 enough to test the years before, during and after the vehicle theft surge · Tried and
 dropped: recalibrated intervals (conformal); training on the last 2–3 years (errors 25–45%
@@ -55,8 +55,8 @@ higher elsewhere); pooled machine-learning model; district clustering.
 
 **Notes:** The PoC raised two problems. First, our PoC relied on one six-month holdout. With
 only 44 months, we had limited history for fitting seasonal models and for testing across
-different periods. Second, the regression's residuals were
-autocorrelated, so its errors were not independent. We therefore switched to the city's
+different periods. Second, the regression's residuals were autocorrelated, so its errors
+were not independent. We therefore switched to the city's
 incident records, which go back to 2015. This was a trade-off: we gave up coverage of all
 offences and kept five categories, but gained enough history to test many forecast dates and
 the years before, during and after the vehicle theft surge. We also tried some things that
@@ -74,14 +74,16 @@ the official statistics; robbery differs.
 
 **Notes:** Our data are 365,000 incidents recorded by Montréal police, frozen on 15 November
 so results are reproducible. For three shared categories, the totals agree with the official
-statistics within 2%; robbery does not, which we discuss in the backup slides. To evaluate fairly, we pretend to stand at 77 different months, fit
-every model using only the past, and forecast the next one to six months. Every model gets
+statistics within 2%; robbery does not, which we discuss in the backup slides. To evaluate
+fairly, we pretend to stand at 77 different months, fit every model using only the past, and forecast the next one to six months. Every model gets
 exactly the same test.
 
 ### 4. From regression to ETS and ARIMA (1:45)
 
 **On slide:** OLS residual ACF for break and enter, 2015–2019 · autocorrelated residuals in
 all 5 categories (DW 1.07–1.63; Ljung–Box p < 0.025) · 80% intervals covered only 56% ·
+same regressors with ARIMA errors (Lecture 11): residual autocorrelation largely removed, intervals
+cover 62% ·
 what the two models do: ETS updates its estimated level, trend and seasonality as each month
 arrives; ARIMA models dependence over time, differencing where needed · most common
 structure in 77 refits (three categories; all five in the backup slides):
@@ -96,21 +98,24 @@ Footnote: ETS(error, trend, season): N none, A additive, Ad damped, M multiplica
 Holt-Winters (trend + season) in 20% of ETS fits; seasonal ARIMA in 87%.
 
 **Notes:** We first put the PoC regression into the same rolling test. Its residuals are
-autocorrelated in every category: this month's error predicts next month's. The conventional OLS
-intervals covered only 56% of outcomes instead of 80%; residual dependence and a fixed trend
-both limit this specification. ETS updates its level, trend and seasonality as each month
-arrives, and ARIMA models the dependence directly, differencing where needed. We recorded the structure each one selected at
-every forecast date. Most ETS fits have a seasonal term but no trend; only 20% are
-Holt-Winters. Most ARIMA fits are seasonal, and break and enter needs a seasonal difference.
-Vehicle theft is different: before the surge it had no trend and no seasonality, so both
-models essentially forecast the current level. The structure also changes from one forecast
+autocorrelated in every category: this month's error predicts next month's. The conventional
+OLS intervals covered only 56% of outcomes instead of 80%; residual dependence and a fixed
+trend both limit this specification. Following Lecture 11, we kept the same regressors and
+modelled the error as ARIMA: a dynamic regression. That largely removes the residual autocorrelation
+and lifts coverage to 62%, still below the time-series models. ETS updates its level, trend
+and seasonality as each month arrives, and ARIMA models the dependence directly, differencing
+where needed. We recorded the structure each one selected at every forecast date. Most ETS
+fits have a seasonal term but no trend; only 20% are Holt-Winters. Most ARIMA fits are
+seasonal, and break and enter needs a seasonal difference. Vehicle theft is different: before
+the surge it had no trend and no seasonality. The structure also changes from one forecast
 date to the next, so "the model" is really a selection rule that is refitted each month.
 
-### 5. Large gains one month ahead, small at six (1:00)
+### 5. Large gains one month ahead, small at six (1:15)
 
-**On slide:** MASE by months ahead for OLS, same month last year, ARIMA and ETS · error ratio
-vs the benchmark: ETS 1 month ahead 0.60 (0.51–0.66); ETS 6 months ahead 0.92 (0.81–0.99);
-OLS 6 months ahead 1.27 (1.05–1.52).
+**On slide:** MASE by months ahead for OLS, the same regression with ARIMA errors, same month
+last year, ARIMA and ETS · ETS vs the benchmark, 1 month ahead 0.60 (0.51–0.66); 6 months
+ahead 0.92 (0.81–0.99) · regression with ARIMA errors vs OLS, 1 month ahead 0.55
+(0.45–0.63).
 
 **Figure:** `figures/course/mase_by_horizon_with_ols.png` (native chart in the PPTX).
 
@@ -118,8 +123,11 @@ OLS 6 months ahead 1.27 (1.05–1.52).
 improves. Six months ahead the gain shrinks to 8%, and since 2023 it is no longer clear. ETS
 and ARIMA are statistically indistinguishable: error ratio 1.00. The regression is not
 clearly different from the benchmark overall (1.17, interval 0.98 to 1.41), and is clearly
-worse six months ahead: extrapolating a fixed trend goes wrong once the series turns. So the
-value of these models is mainly in the short run.
+worse six months ahead. Giving the same regression ARIMA errors cuts its one-month error by
+45%, to the level of ETS, but it falls behind again further ahead: six months out it is no
+better than the benchmark. So ignoring the error dependence costs most in the short run, and
+the fixed trend costs most in the long run. The value of these models is mainly in the short
+run.
 
 ### 6. Vehicle theft: a surge no method anticipated (1:30)
 
@@ -177,12 +185,14 @@ check these rules on new months as the city publishes them. Thank you.
 
 ## Backup slides
 
-1. Which differences are real: models and horizons, including the OLS comparisons
+1. Regression with ARIMA errors (Lecture 11): accuracy and coverage by horizon, error
+   ratios, structures selected (`results/course/dlr_*`)
+2. Which differences are real: models and horizons, including the OLS comparisons
    (`results/significance.csv`, `results/course/ols_comparisons.csv`)
-2. Which differences are real: categories and districts
-3. Data consistency and why not K-fold cross-validation (`results/course/bilan_consistency.csv`)
-4. Model structures for all five categories (`results/course/structure_frequency.csv`)
-5. Why ARIMA differences break and enter: ACF of the counts, the seasonal difference, and both
+3. Which differences are real: categories and districts
+4. Data consistency and why not K-fold cross-validation (`results/course/bilan_consistency.csv`)
+5. Model structures for all five categories (`results/course/structure_frequency.csv`)
+6. Why ARIMA differences break and enter: ACF of the counts, the seasonal difference, and both
    differences, with bounds for each series length. After seasonal and first differencing, the
    ACF shows prominent spikes at lags 1 and 12, consistent with the selected MA terms.
    AutoARIMA chooses d and D with KPSS and seasonal-strength tests; the plots illustrate the
@@ -197,9 +207,9 @@ check these rules on new months as the city publishes them. Thank you.
 - Is ETS here Holt-Winters? Only when it selects a trend and a seasonal term: 20% of fits.
 - The residual check found nothing, yet the model failed. Why? A residual check describes the
   fit to past data; it cannot test a change that has not happened yet.
+- Why not just use HAC standard errors? HAC fixes the inference on the coefficients, not the
+  forecasts. The regression with ARIMA errors changes the fit and the forecasts.
+- Why no panel model? The course covered regression with ARIMA errors instead, and a
+  district panel would answer a different question from ours.
 - Do the two datasets agree? Closely for three categories, not for robbery; the reason is not
   fully established.
-
-## Still open
-
-- Slide 2 and slide 8: one line on the panel model after the 18 November lecture.

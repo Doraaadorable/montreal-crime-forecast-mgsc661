@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 
 from course_data import citywide_series, origins
+from course_dlr import REGRESSORS, with_regressors
 from course_ols import design, forecast
 from course_structure import ets_row, usable_residuals
 
@@ -67,3 +68,12 @@ def test_only_differencing_start_up_residuals_are_dropped():
     assert len(usable_residuals("AutoARIMA", {"residuals": r, "arma": (0, 1, 0, 1, 12, 1, 1)})) == 47
     assert len(usable_residuals("AutoARIMA", {"residuals": r, "arma": (0, 1, 1, 0, 12, 1, 0)})) == 59
     assert len(usable_residuals("AutoETS", {"residuals": r})) == 60
+
+
+def test_dynamic_regression_uses_the_ols_regressors():
+    ds = pd.date_range("2015-01-01", periods=30, freq="MS")
+    series = pd.DataFrame({"unique_id": "A", "ds": ds, "y": np.arange(30.0)})
+    X = with_regressors(series).set_index("ds")[REGRESSORS]
+    expected = design(ds, ds[0]).drop(columns="const")
+    assert list(X.columns) == list(expected.columns)
+    assert np.allclose(X.to_numpy(), expected.to_numpy())

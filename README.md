@@ -33,8 +33,8 @@ This is the course version of the project. It builds on Dora Zhuang's study
   the change is explained in the [evolution note](docs/course/EVOLUTION.md).
 - **Validation.** 77 rolling forecast origins, 1 to 6 months ahead, the same for every model.
 - **Models.** "Same month last year" (benchmark), the PoC's OLS with trend and month dummies,
-  ETS and ARIMA. Theta, a forecast average and a pooled LightGBM model are in the original
-  study.
+  the same regression with ARIMA errors (dynamic regression, Lecture 11), ETS and ARIMA.
+  Theta, a forecast average and a pooled LightGBM model are in the original study.
 - **Diagnostics.** OLS residual dependence with HAC standard errors; the ETS and ARIMA
   structures actually selected at each origin; residual ACF and Ljung–Box tests.
 - **Use.** Interval coverage, an error monitor (CUSUM) and a one-month-ahead planning example.
@@ -43,7 +43,7 @@ This is the course version of the project. It builds on Dora Zhuang's study
 
 ```bash
 pip install -r requirements.txt pytest
-python src/course_run_all.py   # about 4 minutes; reads the frozen snapshot, no download
+python src/course_run_all.py   # about 9 minutes; reads the frozen snapshot, no download
 pytest -q
 ```
 
