@@ -2,7 +2,9 @@
 
 The slides are in [MGSC661_Group6_Final_Presentation.pptx](MGSC661_Group6_Final_Presentation.pptx),
 with the speaker notes in each slide's notes. From now on the PPTX is the version to edit;
-this page is a text copy for reading and review, and may fall behind it.
+this page is a text copy for reading and review, and may fall behind it. It matches the
+group's roadshow revision of 24 November (new slide titles, the answer up front on slide 1,
+a pilot as a next step, takeaways on the closing slide).
 
 Draft text for the title, abstract and slides, with speaker notes. Timings follow the
 [presentation plan](PRESENTATION_PLAN.md); together about 8:30. Every number comes from
@@ -32,17 +34,21 @@ forecasts or review them. (192 words)
 ### 1. The question, and where we started (0:45)
 
 **On slide:** When can monthly crime forecasts be trusted for planning? · Users: public safety
-planners preparing monthly workload and capacity · PoC card: official SPVM monthly
+planners preparing monthly workload and capacity · dark box, "Our answer in one line": Yes,
+one month ahead, with a safety margin. Beyond that, check against last year. And watch the
+errors: no model saw the vehicle theft surge coming · PoC card: official SPVM monthly
 statistics, Jan 2023 – Aug 2026 (44 months); OLS with a linear trend and 11 month dummies;
-benchmark "same month last year"; one six-month holdout, plus a short one-month-ahead
-check; hypothesis: largest gains where seasonality is strong and stable.
+benchmark "same month last year"; one six-month holdout, plus a short one-month-ahead check;
+hypothesis: largest gains where seasonality is strong and stable.
 
 **Notes:** Planners who prepare monthly workload need to know how many incidents to expect
 next month. A forecast helps only if they also know when to trust it. In our PoC, we used the
 SPVM's official monthly statistics from 2023 to 2026 and fitted a regression with a time trend
 and month effects, compared with simply using the same month last year. We expected the
-largest gains for stable, seasonal crime such as property crime. Today we show how that idea
-held up.
+largest gains for stable, seasonal crime such as property crime. Here is our answer up front
+(point to the dark box): yes, one month ahead, with a safety margin; beyond that, check against
+last year; and always watch the errors, because no model saw the vehicle theft surge coming.
+The rest of the talk shows the evidence.
 
 ### 2. Two PoC limits changed the plan (1:00)
 
@@ -63,22 +69,23 @@ the years before, during and after the vehicle theft surge. We also tried some t
 did not work. Recalibrating the intervals did not beat the model's own intervals, and
 training only on recent years made errors worse elsewhere.
 
-### 3. Data and rolling validation (0:45)
+### 3. Every model faces the same 77 forecast dates (0:45)
 
 **On slide:** 365,404 incidents, frozen 15 Nov 2026 · 142 months · 5 categories · 77
 forecast dates, each 1–6 months ahead · rolling-origin diagram · every model refitted at
-every date; scored by MASE and 80% interval coverage; three shared categories within 2% of
-the official statistics; robbery differs.
+every date; scored by MASE and 80% interval coverage; 2023–26 total counts within 2% of the
+official statistics for three shared categories; robbery differs.
 
 **Figure:** `figures/course/rolling_origins.png` (drawn natively in the PPTX).
 
 **Notes:** Our data are 365,000 incidents recorded by Montréal police, frozen on 15 November
-so results are reproducible. For three shared categories, the totals agree with the official
-statistics within 2%; robbery does not, which we discuss in the backup slides. To evaluate
+so results are reproducible. Over the overlapping 2023–26 period, aggregate totals for three
+shared categories differ from the official statistics by less than 2%. Robbery shows a larger
+difference, which we discuss in the backup slides. To evaluate
 fairly, we pretend to stand at 77 different months, fit every model using only the past, and forecast the next one to six months. Every model gets
 exactly the same test.
 
-### 4. From regression to ETS and ARIMA (1:45)
+### 4. Why we moved from regression to ETS and ARIMA (1:15)
 
 **On slide:** OLS residual ACF for break and enter, 2015–2019 · autocorrelated residuals in
 all 5 categories (DW 1.07–1.63; Ljung–Box p < 0.025) · 80% intervals covered only 56% ·
@@ -97,18 +104,15 @@ structure in 77 refits (three categories; all five in the backup slides):
 Footnote: ETS(error, trend, season): N none, A additive, Ad damped, M multiplicative.
 Holt-Winters (trend + season) in 20% of ETS fits; seasonal ARIMA in 87%.
 
-**Notes:** We first put the PoC regression into the same rolling test. Its residuals are
-autocorrelated in every category: this month's error predicts next month's. The conventional
-OLS intervals covered only 56% of outcomes instead of 80%; residual dependence and a fixed
-trend both limit this specification. Following Lecture 11, we kept the same regressors and
-modelled the error as ARIMA: a dynamic regression. That substantially reduces the residual autocorrelation
-and lifts coverage to 62%, still below the time-series models. ETS updates its level, trend
-and seasonality as each month arrives, and ARIMA models the dependence directly, differencing
-where needed. We recorded the structure each one selected at every forecast date. Most ETS
-fits have a seasonal term but no trend; only 20% are Holt-Winters. Most ARIMA fits are
-seasonal, and break and enter needs a seasonal difference. Vehicle theft is different: before
-the surge it had no trend and no seasonality. The structure also changes from one forecast
-date to the next, so "the model" is really a selection rule that is refitted each month.
+**Notes:** We first retested our PoC regression over the rolling forecast dates. Its
+residuals were autocorrelated in all five categories: the ACF shows several bars outside the
+dashed bounds. Its 80% prediction intervals covered only 56% of outcomes. Following Lecture
+11, we kept the same predictors, trend and month dummies, but modelled the errors with ARIMA.
+That reduced the autocorrelation and raised coverage to 62%, still below 80%. We then compared
+ETS, which updates level, trend and seasonality each month, with ARIMA, which models
+dependence directly. The table shows that different categories need different structures,
+and the structure changes between refits. So we judge them on forecasts of later months, not
+on training fit.
 
 ### 5. Large gains one month ahead, small at six (1:15)
 
@@ -120,8 +124,9 @@ ahead 0.92 (0.81–0.99) · regression with ARIMA errors vs OLS, 1 month ahead 0
 **Figure:** `figures/course/mase_by_horizon_with_ols.png` (native chart in the PPTX).
 
 **Notes:** One month ahead, ETS cuts the benchmark's error by 40%, and every category
-improves. Six months ahead the gain shrinks to 8%, and since 2023 it is no longer clear. ETS
-and ARIMA are statistically indistinguishable: error ratio 1.00. The regression is not
+improves. Six months ahead the gain shrinks to 8%, and since 2023 it is no longer clear. We
+found no clear evidence that ETS and ARIMA differ in forecast accuracy: the error ratio is
+about 1.00. The regression is not
 clearly different from the benchmark overall (1.17, interval 0.98 to 1.41), and is clearly
 worse six months ahead. Giving the same regression ARIMA errors cuts its one-month error by
 45%, with no clear difference from ETS, but it falls behind again further ahead: six months
@@ -167,21 +172,35 @@ capacity, these plans had half the loss of the simple rule "last year plus 20%".
 simulated loss under that weighting, not a budget saving. The forecasts are useful, but their stated uncertainty is too optimistic when
 a series changes.
 
-### 8. When to rely on the forecasts (0:45)
+### 8. What planners should do with the forecasts (0:50)
 
-**On slide:** Rely on one-month-ahead forecasts; at 3–6 months, check them against "same
-month last year" · Monitor the forecast errors; after an alarm, review the forecast and
-reassess the capacity margin · Do not use for total crime, for causes, or to rate the risk of places or people ·
-Limits: police records reflect reporting and policing, not only crime; five categories, not
-total crime; not the official statistics; recent months can be revised · Next steps: test
-these rules on new monthly releases; keep the error monitor running.
+**On slide:** Use one-month-ahead forecasts as a planning reference; at 3–6 months, compare
+with "same month last year" · Monitor the forecast errors; after an alarm, review the forecast
+and reassess the capacity margin · Do not use for total crime, for causes, or to rate the
+risk of places or people · Limits: police records reflect reporting and enforcement
+(including possible bias), not unreported crime; five categories, not total crime; not the
+official statistics; recent months can be revised · Next steps: pilot a one-page monthly brief
+for a planning unit (forecast, 90th-percentile plan, alarm status); test these rules on new
+monthly releases; keep the error monitor running.
 
-**Notes:** Our recommendations: use the one-month forecasts; at longer horizons, treat them as
-roughly as good as last year's count. Watch the errors, and when the monitor raises an alarm,
-have someone review the forecast and reassess the capacity margin. These data are police records, so they
-reflect reporting and policing as well as crime. They cover five categories, not total
-crime, and they say nothing about causes or about which places are risky. The next step is to
-check these rules on new months as the city publishes them. Thank you.
+**Notes:** Our recommendations: use one-month forecasts as a planning reference, not a
+guarantee. At longer horizons, compare them with last year's count. Watch the errors, and when
+the monitor raises an alarm, have someone review the forecast and reassess the capacity
+margin. These data are police records, so they reflect reporting and enforcement, which can
+include bias, and they miss unreported crime. They cover five categories, not total crime,
+and they say nothing about causes or about which places or people are risky. What would we do
+next? Pilot a one-page monthly brief with a planning unit: next month's forecast, the
+90th-percentile plan, and whether the monitor has raised an alarm. And keep testing these
+rules on new months as the city publishes them.
+
+### Closing slide
+
+**On slide:** Thank you · 1 month ahead: 40% lower error than last year's count; use as a
+planning reference · 3–6 months ahead: gain falls from 17% to 8%; cross-check with the same
+month last year · Always: monitor the forecast errors; they flagged the vehicle theft surge in
+April 2021 · Questions?
+
+**Notes:** Leave this slide up during Q&A, so the three takeaways stay on screen.
 
 ## Backup slides
 
@@ -212,5 +231,17 @@ check these rules on new months as the city publishes them. Thank you.
   forecasts. The regression with ARIMA errors changes the fit and the forecasts.
 - Why no panel model? The course covered regression with ARIMA errors instead, and a
   district panel would answer a different question from ours.
+- Day of week or time of day? Our users plan monthly, so we forecast monthly totals. Weekend
+  count per month could enter as a calendar regressor; not yet tested.
+- Socio-economic factors? They would explain where and why crime happens, which is a
+  different question. Most are published yearly or with a lag, so they are not available in
+  time for a monthly forecast; we have not tested them.
+- Leave-one-out or influential observations? We did not drop single months: in a time series
+  that breaks the order. Instead, the block bootstrap over the 77 forecast dates shows how much
+  each comparison depends on particular periods (backup slides). Removing the two
+  non-invertible robbery fits changed no error ratio by more than 0.005.
+- Racial profiling or unreported crime? The records reflect reporting and enforcement, so they
+  can carry that bias. That is why we forecast workload only and never use the forecasts to
+  rate places or people.
 - Do the two datasets agree? Closely for three categories, not for robbery; the reason is not
   fully established.
