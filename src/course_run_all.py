@@ -19,6 +19,7 @@ STEPS = [
     "course_dlr.py",          # PoC regression with ARIMA errors (Lecture 11)
     "course_structure.py",    # ETS / ARIMA structures at every origin, residual checks
     "course_bilan_check.py",  # consistency with official monthly statistics
+    "course_geo.py",          # time-invariant district characteristics (feasibility)
     "course_figures.py",      # accuracy by horizon with OLS, rolling-origin diagram
 ]
 

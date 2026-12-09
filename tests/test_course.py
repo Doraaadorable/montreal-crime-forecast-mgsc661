@@ -85,3 +85,12 @@ def test_ma_root_modulus():
     assert np.isclose(ma_root_modulus([-1.0]), 1.0)       # unit root
     # 1 + 0.5 z - 0.5 z^2 = (1 + z)(1 - 0.5 z): roots -1 and 2
     assert np.isclose(ma_root_modulus([0.5, -0.5]), 1.0)
+
+
+def test_district_census_data_excludes_crime_and_ethnicity_variables():
+    geo = pd.read_csv(ROOT / "data" / "geo" / "pdq_census_2021.csv")
+    das = pd.read_csv(ROOT / "data" / "geo" / "census_da_2021.csv", nrows=5)
+    assert geo["pdq"].nunique() == 28 and 50 not in set(geo["pdq"])
+    banned = ["nb_atre_crimes", "nb_mefait", "Score_securite", "ACP_securite", "Indice_emv",
+              "pct_identiteautoch_minorite"]
+    assert not set(banned) & (set(geo.columns) | set(das.columns))
