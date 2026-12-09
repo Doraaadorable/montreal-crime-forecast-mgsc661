@@ -3,8 +3,8 @@
     figures/course/mase_by_horizon_with_ols.png   accuracy by horizon, the PoC regression and its
                                                   ARIMA-error version added
     figures/course/rolling_origins.png            how the 77-origin rolling validation works
-    figures/course/vehicle_theft_alarms.png       the surge, the 3-month-ahead ETS forecast and its
-                                                  80% interval, and the upward CUSUM alarms
+
+Figure 4 (vehicle theft and the CUSUM alarms) is drawn by course_report_extras.py.
 
 Usage:
     python src/course_figures.py     # needs the course_ols.py and course_dlr.py outputs
@@ -81,35 +81,9 @@ def fig_rolling_origins() -> None:
     save(fig, "rolling_origins.png")
 
 
-def fig_vehicle_theft_alarms() -> None:
-    from course_data import ROOT
-
-    long = pd.read_parquet(ROOT / "results" / "backtest_forecasts.parquet")
-    f = long[(long["unique_id"] == "Vehicle theft") & (long["model"] == "AutoETS")
-             & (long["horizon"] == 3)].sort_values("ds")
-    alarms = pd.read_csv(ROOT / "results" / "monitoring_alarms.csv")
-    alarms = alarms[(alarms["category"] == "Vehicle theft") & (alarms["direction"] == "above forecast")]
-    color = figures.MODEL_COLORS["AutoETS"]
-    fig, ax = plt.subplots(figsize=(9, 4.0))
-    ax.fill_between(f["ds"], f["lo80"].clip(lower=0), f["hi80"], color=color, alpha=0.18, lw=0,
-                    label="80% interval")
-    ax.plot(f["ds"], f["forecast"], color=color, lw=2, label="ETS forecast made 3 months earlier")
-    ax.plot(f["ds"], f["y"], color=figures.INK, lw=1.6, label="Recorded")
-    for i, month in enumerate(pd.to_datetime(alarms["month"])):
-        ax.axvline(month, color=figures.MODEL_COLORS["SeasonalNaive"], lw=1.4,
-                   label="Upward CUSUM alarm (1-month-ahead errors)" if i == 0 else None)
-    ax.set_ylim(0, None)
-    ax.set_ylabel("Vehicle thefts per month")
-    ax.set_title("Vehicle theft: forecasts and intervals lag the surge; the error monitor flags it in 2021")
-    ax.grid(axis="x", visible=False)
-    ax.legend(loc="upper left", fontsize=8.5)
-    save(fig, "vehicle_theft_alarms.png")
-
-
 def main() -> None:
     fig_mase_with_ols()
     fig_rolling_origins()
-    fig_vehicle_theft_alarms()
     print("Figures written to", COURSE_FIGURES)
 
 

@@ -1,0 +1,6 @@
+model,MASE,coverage80,coverage95,interval_score80
+AutoARIMA,1.015,0.719,0.886,4.865
+AutoETS,1.01,0.718,0.887,4.758
+DLR,1.08,0.617,0.817,5.433
+OLS,1.464,0.556,0.799,7.256
+SeasonalNaive,1.247,0.732,0.891,5.829

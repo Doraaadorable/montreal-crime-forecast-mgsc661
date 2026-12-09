@@ -1,0 +1,10 @@
+comparison,error_ratio,ci_low,ci_high
+"ETS vs same month last year, 1 month ahead: Break and enter",0.662,0.53,0.788
+"ETS vs same month last year, 1 month ahead: Mischief",0.656,0.5,0.832
+"ETS vs same month last year, 1 month ahead: Robbery",0.7,0.574,0.844
+"ETS vs same month last year, 1 month ahead: Theft from vehicle",0.721,0.61,0.787
+"ETS vs same month last year, 1 month ahead: Vehicle theft",0.435,0.32,0.57
+ETS vs same month last year: 3 months ahead,0.831,0.712,0.891
+ARIMA vs ETS: 1 month ahead,0.993,0.927,1.054
+ARIMA vs ETS: 3 months ahead,0.98,0.917,1.066
+ARIMA vs ETS: 6 months ahead,1.042,0.985,1.144

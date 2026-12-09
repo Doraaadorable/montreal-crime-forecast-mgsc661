@@ -162,7 +162,8 @@ Course additions (python src/course_run_all.py)
     ├─> course_geo.py <──────────── data/geo/ (2021 census by district)
     ├─> course_census_forecast.py   census characteristics in the pooled district model
     ├─> course_alarm_response.py <─ committed backtest and CUSUM alarms
-    └─> course_brief.py ──────────> one-page monthly brief for November 2026
+    ├─> course_brief.py ──────────> one-page monthly brief for November 2026
+    └─> course_report_extras.py <── committed backtest: Figure 4, Table A1, ratios by category
   course/r/check_first_origin.R    first-origin fits in R (fpp2), independent check
 ```
 
@@ -178,6 +179,7 @@ Course additions (python src/course_run_all.py)
 | `src/course_alarm_response.py` | `results/course/alarm_response*.csv` |
 | `src/course_brief.py` | `results/course/monthly_brief.csv`, `figures/course/monthly_brief.png` |
 | `src/course_figures.py` | `figures/course/mase_by_horizon_with_ols.png`, `figures/course/rolling_origins.png` |
+| `src/course_report_extras.py` | `results/course/report_extra_ratios.csv`, `report_model_summary.csv`, `figures/course/vehicle_theft_alarms.png` |
 | `course/r/check_first_origin.R` | `course/r/r_first_origin_structures.csv`, `course/r/plots/` |
 
 Choices fixed before looking at results: the OLS specification (identical to the PoC) and its

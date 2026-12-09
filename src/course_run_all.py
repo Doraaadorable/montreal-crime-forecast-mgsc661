@@ -24,6 +24,7 @@ STEPS = [
     "course_alarm_response.py",   # should the plan change after an alarm?
     "course_brief.py",        # one-page monthly brief (decision tool)
     "course_figures.py",      # accuracy by horizon with OLS, rolling-origin diagram
+    "course_report_extras.py",  # Figure 4, Table A1, one-month ratios by category
 ]
 
 if __name__ == "__main__":
