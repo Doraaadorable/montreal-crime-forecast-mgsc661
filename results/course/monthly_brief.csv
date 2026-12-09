@@ -1,0 +1,6 @@
+category,month,forecast,plan_90th_percentile,same_month_last_year,last_month_recorded,monitor_share_of_threshold,monitor_direction,last_alarm,action
+Break and enter,November 2026,532,601,559,499,0.64,below,May 2022 (above),Plan to the 90th percentile
+Mischief,November 2026,492,562,486,517,0.24,below,Dec 2023 (above),Plan to the 90th percentile
+Robbery,November 2026,187,213,160,212,0.14,above,Jun 2025 (above),Plan to the 90th percentile
+Theft from vehicle,November 2026,799,906,760,770,0.25,above,Jul 2021 (above),Plan to the 90th percentile
+Vehicle theft,November 2026,429,498,452,440,0.27,below,May 2022 (above),Plan to the 90th percentile

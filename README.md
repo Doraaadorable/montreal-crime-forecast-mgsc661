@@ -43,7 +43,7 @@ This is the course version of the project. It builds on Dora Zhuang's study
 
 ```bash
 pip install -r requirements.txt pytest
-python src/course_run_all.py   # about 9 minutes; reads the frozen snapshot, no download
+python src/course_run_all.py   # about 15 minutes; reads the frozen snapshot, no download
 pytest -q
 ```
 

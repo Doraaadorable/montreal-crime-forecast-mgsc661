@@ -132,7 +132,10 @@ only indicative; see `src/course_structure.py`.)
 The diagnostics reported here are for the statsforecast models that produced the backtest
 forecasts. The R script repeats the first origin with the course's `ets()`, `auto.arima()`
 and `checkresiduals()` as an independent check of the method; if R selects a different
-structure, the difference is reported and explained, not substituted.
+structure, the difference is reported and explained, not substituted. Run with R 4.3.3 and
+forecast 8.21.1, R selects the same structure in 9 of 10 fits; for break and enter, R's ARIMA
+uses a seasonal AR term, ARIMA(0,1,1)(1,1,0)[12], where Python uses a seasonal MA term
+(`course/r/r_first_origin_structures.csv`).
 
 **What goes where.** The presentation uses representative structures and the vehicle theft
 residual checks. The full structure frequency, the per-origin parameter table and the data
@@ -155,7 +158,11 @@ Course additions (python src/course_run_all.py)
     ├─> course_dlr.py ─────────┤   same regression with ARIMA errors (Lecture 11)
     │                          ├── committed backtest results above
     ├─> course_structure.py ───┘   refits ETS and ARIMA; checks they match the backtest
-    └─> course_bilan_check.py <── data/bilan/ (official monthly statistics)
+    ├─> course_bilan_check.py <── data/bilan/ (official monthly statistics)
+    ├─> course_geo.py <──────────── data/geo/ (2021 census by district)
+    ├─> course_census_forecast.py   census characteristics in the pooled district model
+    ├─> course_alarm_response.py <─ committed backtest and CUSUM alarms
+    └─> course_brief.py ──────────> one-page monthly brief for November 2026
   course/r/check_first_origin.R    first-origin fits in R (fpp2), independent check
 ```
 
@@ -166,8 +173,12 @@ Course additions (python src/course_run_all.py)
 | `src/course_dlr.py` | `results/course/dlr_*` |
 | `src/course_structure.py` | `results/course/model_structures.csv`, `structure_frequency.csv`, `structure_selected_origins.csv`, `residual_checks_first_origin.csv`, `figures/course/differencing_acf.png`, `figures/course/residuals_vehicle_theft.png` |
 | `src/course_bilan_check.py` | `results/course/bilan_consistency.csv` |
+| `src/course_geo.py` | `results/course/geo_*`, `figures/course/geo_feasibility.png` |
+| `src/course_census_forecast.py` | `results/course/census_forecast_mase.csv`, `census_forecast_ratios.csv` |
+| `src/course_alarm_response.py` | `results/course/alarm_response*.csv` |
+| `src/course_brief.py` | `results/course/monthly_brief.csv`, `figures/course/monthly_brief.png` |
 | `src/course_figures.py` | `figures/course/mase_by_horizon_with_ols.png`, `figures/course/rolling_origins.png` |
-| `course/r/check_first_origin.R` | `course/r/r_first_origin_structures.csv` (not yet run) |
+| `course/r/check_first_origin.R` | `course/r/r_first_origin_structures.csv`, `course/r/plots/` |
 
 Choices fixed before looking at results: the OLS specification (identical to the PoC) and its
 regressors in the dynamic regression, the
@@ -178,7 +189,7 @@ structure tables (first, December 2022, last).
 
 ```bash
 pip install -r requirements.txt pytest
-python src/course_run_all.py      # about 9 minutes, no download needed
+python src/course_run_all.py      # about 15 minutes, no download needed
 pytest -q
 ```
 
